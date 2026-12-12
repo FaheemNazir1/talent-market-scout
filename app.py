@@ -17,6 +17,7 @@ STEPS = {
     "clarify": "Preparing questions",
     "merge_answers": "Reading your answers",
     "plan_search": "Planning the search",
+    "approve_plan": "Waiting for your approval of the search titles",
     "fetch_postings": "Fetching postings",
     "process_postings": "Cleaning and filtering postings",
     "broaden_search": "Too few postings: broadening the search",
@@ -47,7 +48,7 @@ def run_graph(value):
                     st.write(label)
             snapshot = graph.get_state(config)
             state = dict(snapshot.values)
-            if snapshot.interrupts:                      # the graph is paused at clarify
+            if snapshot.interrupts:                      # clarify or approve_plan
                 state["__interrupt__"] = list(snapshot.interrupts)
             status.update(label="Finished", state="complete", expanded=False)
         except Exception as e:       # show a message, never a traceback
@@ -144,9 +145,24 @@ if start and query:
 state = st.session_state.get("state", {})
 
 # ---------- pause and resume ----------
-if "__interrupt__" in state:
+pause = state["__interrupt__"][0].value if "__interrupt__" in state else None
+if pause and pause["type"] == "approve_plan":
+    # approve_plan() called interrupt(): nothing has been searched yet
+    st.subheader("Check the search titles")
+    st.write(pause["message"])
+    if pause["allow_edit"]:
+        reply = st.text_area("Search titles (one per line)", value="\n".join(pause["titles"]),
+                             key=f"{st.session_state.thread_id}_titles")
+    else:
+        st.markdown("\n".join(f"- {plain(title)}" for title in pause["titles"]))
+        reply = "ok"
+    if st.button("Approve", key="approve", type="primary"):
+        run_graph(Command(resume=reply))       # a string, never None
+        st.rerun()
+
+elif pause:
     # clarify() called interrupt(): the graph is paused and saved under thread_id
-    questions = state["__interrupt__"][0].value["questions"]
+    questions = pause["questions"]
     round_number = state.get("clarify_rounds", 0) + 1
     # suggestions only in replay mode, read from the saved data; in live mode answer freely
     suggested = None if live else replay.suggested_answers(st.session_state.request)

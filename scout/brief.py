@@ -238,7 +238,7 @@ def run_notes_of(state, warnings):
         data_retrieved_at=state.get("data_quality", {}).get("retrieved_at"),
         total_matches=state.get("data_quality", {}).get("total_matches"),
         sampling_note=ORDER_NOTE if state.get("raw_postings") else "",
-        assumptions=[n for n in state.get("run_notes", []) if n.startswith(("Assumption", "Heuristic"))],
+        assumptions=[n for n in state.get("run_notes", []) if n.startswith(("Assumption", "Heuristic", "Plan:"))],
         warnings=warnings,
     )
 

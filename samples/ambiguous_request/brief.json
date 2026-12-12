@@ -57,6 +57,7 @@
       "postings_analysed": 128,
       "retries_used": 0,
       "assumptions": [
+        "Plan: the search titles were approved: Software Engineer, Software Developer, Full Stack Developer.",
         "Assumption: Adzuna gives no salary period, so salaries are treated as annual.",
         "Heuristic: postings with the same company, title, location and description are counted once; two real openings could be merged."
       ],

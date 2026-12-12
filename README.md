@@ -7,7 +7,9 @@ short market brief built from real job postings on Adzuna.
 
 - If the request is vague, it pauses and asks up to 3 questions, for at most 2 rounds. After that it stops only if
   there is still no role or the country is unsupported; otherwise it carries on and notes the assumption.
-- It fetches postings through a tool that Gemini calls, then removes duplicates and irrelevant titles.
+- Before any search it pauses so you can approve the job titles. In live mode you can also edit them.
+- Gemini calls a search tool and Python runs every approved title, then removes duplicates and irrelevant
+  titles.
 - If too few are left, it searches related titles, at most twice.
 - It reports demand, salary and skills, and writes the brief as Markdown and JSON.
 
@@ -36,7 +38,8 @@ graph TD
     merge_answers -. still vague, rounds left .-> clarify
     merge_answers -. clear, or 2 rounds used .-> plan_search
     merge_answers -. cannot continue .-> stop
-    plan_search --> fetch_postings
+    plan_search --> approve_plan
+    approve_plan["approve_plan (pauses for the user)"] --> fetch_postings
     fetch_postings -. "bad Adzuna keys, or no saved data in replay" .-> stop
     fetch_postings -.-> process_postings
     process_postings -. too few, retry allowed .-> broaden_search
@@ -47,8 +50,19 @@ graph TD
     export --> stop
 ```
 
-The pause uses `interrupt()` and `Command(resume=...)` with a `MemorySaver` checkpointer. The same
+Both pauses use `interrupt()` and `Command(resume=...)` with a `MemorySaver` checkpointer. The same
 `thread_id` must be used to resume. The checkpoint lives in memory, so it is lost if the program exits.
+Each pause says which it is (`"type": "clarify"` or `"approve_plan"`).
+
+**Approving the search titles.** `approve_plan` comes after `plan_search` and before any Adzuna call.
+
+- **Live mode:** reply `ok` (or nothing) to keep the titles, or give new ones. Python cleans them: no
+  blanks or duplicates, the role stays first, at most 3, at most 60 characters each, with at least one
+  English letter or digit. If nothing usable is left, the planned titles are kept. After an edit the
+  title filter uses only the approved titles.
+- **Saved (replay) mode:** you can only approve. Python ignores any other reply.
+- Titles added by the retry search are **not** sent for approval. The brief's run notes say so.
+- `run_fixtures.py` and `make_samples.py` approve automatically.
 
 ## State
 
@@ -98,7 +112,7 @@ The model is `gemini-3.1-flash-lite`, with `gemini-3.5-flash` as fallback, both 
 ```powershell
 python run_fixtures.py                        # two briefs from tests/fixtures/ if present, never calls Adzuna
 python main.py "Data Analyst, Bangalore"      # replay mode unless ADZUNA_MODE=live
-python main.py "Engineer, Texas"              # pauses and asks questions
+python main.py "Engineer, Texas"              # asks questions, then asks you to approve the titles
 ```
 
 Briefs are saved in `output/`.
@@ -199,12 +213,12 @@ descriptions are too short to judge rarity.
 
 | Folder | Request | What it shows |
 |---|---|---|
-| `samples/clear_request/` | Data Analyst, Bangalore | no questions asked |
-| `samples/ambiguous_request/` | Engineer, Texas, answered "Software Engineer" and "Austin" | the pause and resume |
+| `samples/clear_request/` | Data Analyst, Bangalore | no questions; the title approval |
+| `samples/ambiguous_request/` | Engineer, Texas, answered "Software Engineer" and "Austin" | both pauses: questions, then title approval |
 
 Each holds `brief.md`, `brief.json` (with the posting IDs behind the numbers) and `run.md`
-(questions, answers, planned titles, live calls spent). They were made from live responses on
-12 December 2026 (2 and 3 calls), then rebuilt from those saved responses after filter fixes.
+(questions, answers, title approval, planned titles, live calls spent). They were made from live responses on
+12 December 2026 (2 and 3 calls), then rebuilt from those saved responses after filter fixes and again when the title approval was added.
 Those responses are not in the repository, so the samples cannot be rebuilt from a clone.
 
 `python make_samples.py` rehearses both runs in replay and saves them in `output/rehearsal/`. It answers
@@ -217,8 +231,8 @@ In live mode it writes to `samples/` and **spends calls** for anything not cache
 streamlit run app.py
 ```
 
-It opens at http://localhost:8501. Type a request (or click an example), answer any questions, then read the brief and
-download it as JSON or Markdown. The sidebar shows the mode, the Adzuna calls used and the supported
+It opens at http://localhost:8501. Type a request (or click an example), answer any questions, approve the search titles, then read the
+brief and download it as JSON or Markdown. The sidebar shows the mode, the Adzuna calls used and the supported
 countries.
 
 The example buttons, the sentence under them and the suggested answers are read from the saved files that
@@ -234,6 +248,9 @@ In replay mode:
   resumes.
 
 "New search" clears the page. Live mode shows no suggestions and accepts any request.
+
+At the title approval, live mode shows an edit box (one title per line) and an **Approve** button. Replay
+mode shows the titles and the button only.
 
 ### Live switch and access code
 
@@ -274,6 +291,7 @@ repository: `test_suggested_answers_give_the_full_saved_result` (needs `local_fi
 | `scout/processing.py`, `broaden.py` | cleaning and filtering; the retry search |
 | `scout/analysis.py`, `brief.py`, `report.py` | numbers; the brief; Markdown and JSON export |
 | `scout/llm.py`, `plan_cache.py` | model setup; saved search plans |
+| `scout/approve.py` | the title approval pause and the cleaning of an edited list |
 | `scout/mode.py` | whether this run is live or replay |
 | `scout/replay.py` | what replay can run with the saved files, and the suggested answers |
 | `run_fixtures.py`, `make_samples.py` | briefs from the saved responses; the two samples |

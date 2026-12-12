@@ -26,6 +26,7 @@ Data source: Adzuna (https://www.adzuna.com). Jobs by Adzuna.
 - Postings fetched: 112, analysed: 58
 - Retries used: 0
 - No questions were asked.
+- Plan: the search titles were approved: Data Analyst, Business Data Analyst, Junior Data Analyst.
 - Assumption: Adzuna gives no salary period, so salaries are treated as annual.
 - Heuristic: postings with the same company, title, location and description are counted once; two real openings could be merged.
 - Postings show advertised demand, not candidate supply or time to hire.

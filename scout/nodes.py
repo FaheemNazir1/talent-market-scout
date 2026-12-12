@@ -182,6 +182,7 @@ def clarify(state):
 
     # LangGraph pauses here and waits for user input.
     answers = interrupt({
+        "type": "clarify",
         "message": "I need a little more information.",
         "questions": questions,
         "round": rounds + 1

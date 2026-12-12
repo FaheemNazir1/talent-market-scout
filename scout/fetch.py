@@ -1,4 +1,4 @@
-"""fetch_postings: the model picks the searches, Python checks and runs them."""
+"""fetch_postings: the model calls the search tool, Python runs every approved title."""
 
 from scout import adzuna, mode
 from scout.adzuna import BudgetExceeded, ConfigError
@@ -32,16 +32,19 @@ def fetch_postings(state):
         calls = []
         errors.append(f"Model call failed in fetch: {type(e).__name__}")
 
-    # 2. Python accepts only planned titles, each once
-    by_lower = {t.lower(): t for t in pending}
-    titles = []
-    for call in calls:
-        title = by_lower.get(str(call["args"].get("what", "")).lower())
-        if title and title not in titles:
-            titles.append(title)
-    if not titles:
-        titles = pending
+    # 2. Python searches every approved title, in plan order (the role first). The model's
+    #    calls cannot drop one, and a title it adds is not approved, so it is not searched.
+    proposed = [str(call["args"].get("what", "")) for call in calls]
+    asked = [t.lower() for t in proposed]
+    titles = pending
+    missed = [t for t in pending if t.lower() not in asked]
+    extra = [t for t in proposed if t.lower() not in [p.lower() for p in pending]]
+    if missed == pending:
         notes.append("The model made no usable tool call, so Python searched the planned titles.")
+    elif missed:
+        notes.append(f"The model left out {missed}; Python searched them too.")
+    if extra:
+        notes.append(f"The model also proposed {extra}: not approved, so not searched.")
 
     # 3. Python runs each search; where and country come from state
     for title in titles:

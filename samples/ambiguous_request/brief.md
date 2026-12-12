@@ -27,6 +27,7 @@ Data source: Adzuna (https://www.adzuna.com). Jobs by Adzuna.
 - Retries used: 0
 - Asked: Could you please specify the type of engineering role you are looking for? | Answered: Software Engineer
 - Asked: Do you have a specific city in Texas in mind, or are you open to any location within the state? | Answered: Austin
+- Plan: the search titles were approved: Software Engineer, Software Developer, Full Stack Developer.
 - Assumption: Adzuna gives no salary period, so salaries are treated as annual.
 - Heuristic: postings with the same company, title, location and description are counted once; two real openings could be merged.
 - Postings show advertised demand, not candidate supply or time to hire.

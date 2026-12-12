@@ -5,6 +5,7 @@ from langchain_core.runnables import RunnableLambda
 
 from scout import adzuna, analysis, brief, broaden, fetch, llm, nodes
 from scout.graph import build_graph
+import stubs
 from scout.schemas import JobSearchRequest, SearchPlan
 
 
@@ -93,6 +94,7 @@ def run(monkeypatch, titles):
     """The real graph from fetch onwards, with a fixed request and plan."""
     monkeypatch.setattr(fetch, "get_llm_with_tools", lambda tools: RunnableLambda(broken))
     graph = build_graph(
+        approve_plan=stubs.no_approval,
         parse_request=lambda s: {"is_clear": True, "role": "Data Analyst", "location": "Pune",
                                  "country": "in", "currency": "INR"},
         plan_search=lambda s: {"search_titles": titles, "title_keywords": titles, "target_count": 1})
@@ -171,7 +173,7 @@ def test_model_down_at_merge_ends_with_a_clear_message(both_models_down):
 
 def test_model_down_after_parse_still_gives_a_limited_brief(both_models_down):
     """plan, fetch, skills and the brief all lose the model; the fixture data still works."""
-    graph = build_graph(parse_request=lambda s: {
+    graph = build_graph(approve_plan=stubs.no_approval, parse_request=lambda s: {
         "is_clear": True, "role": "Data Analyst", "location": "Bangalore",
         "country": "in", "currency": "INR"})
     state = graph.invoke({"user_query": "x"}, {"configurable": {"thread_id": "l"}})

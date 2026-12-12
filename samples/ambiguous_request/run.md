@@ -10,3 +10,7 @@
   - Software Engineer
 - Do you have a specific city in Texas in mind, or are you open to any location within the state?
   - Austin
+
+## Plan approval
+- Paused to approve these search titles: Software Engineer, Software Developer, Full Stack Developer
+- Reply: ok (approved unchanged, automatically by make_samples.py)

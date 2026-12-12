@@ -7,3 +7,7 @@
 
 ## Questions and answers
 - No questions were asked.
+
+## Plan approval
+- Paused to approve these search titles: Data Analyst, Business Data Analyst, Junior Data Analyst
+- Reply: ok (approved unchanged, automatically by make_samples.py)

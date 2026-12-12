@@ -9,7 +9,7 @@ import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 import stubs
-from scout import adzuna, analysis, fetch, mode, nodes, replay, report
+from scout import adzuna, analysis, approve, fetch, graph, mode, nodes, replay, report
 from scout.schemas import PostingSkills, SkillBatch
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,6 +21,7 @@ def stub_the_models(monkeypatch):
     st.cache_resource.clear()              # build a new graph with the stubs below
     for name in ("parse_request", "clarify", "merge_answers", "plan_search"):
         monkeypatch.setattr(nodes, name, getattr(stubs, name))
+    monkeypatch.setattr(graph, "approve_plan", stubs.no_approval)   # tested on its own below
     monkeypatch.setattr(fetch, "get_llm_with_tools",
                         lambda tools: stubs.FakeToolModel(["Data Analyst", "Engineer"]))
     yield
@@ -34,6 +35,11 @@ def open_page():
 def submit(at, query):
     at.text_input(key="query").input(query)
     at.button(key="run").click()
+    return at.run(timeout=60)
+
+
+def click_approve(at):
+    at.button(key="approve").click()
     return at.run(timeout=60)
 
 
@@ -256,6 +262,7 @@ def test_suggested_answers_give_the_full_saved_result(monkeypatch):
     monkeypatch.setattr(fetch, "get_llm_with_tools",
                         lambda tools: stubs.FakeToolModel(plan["search_titles"]))
     monkeypatch.setattr(analysis, "get_structured_llm", lambda schema: Skills())
+    monkeypatch.setattr(graph, "approve_plan", approve.approve_plan)
 
     at = pause_on_texas()
     for text in ["Software Engineer", "Austin"]:       # look the button up again after each rerun
@@ -264,6 +271,7 @@ def test_suggested_answers_give_the_full_saved_result(monkeypatch):
     assert [box.value for box in at.text_input[1:]] == ["Software Engineer", "Austin"]
     at.button(key="submit").click()
     at.run(timeout=60)
+    click_approve(at)
 
     notes = at.session_state.state["brief"]["run_notes"]
     assert notes["postings_analysed"] == 128
@@ -280,6 +288,7 @@ COMMITTED = ROOT / "tests" / "fixtures"
                     reason="no saved responses in tests/fixtures/")
 def test_fresh_clone_only_offers_what_works(monkeypatch):
     monkeypatch.setattr(adzuna, "FIXTURE_DIR", COMMITTED)
+    monkeypatch.setattr(graph, "approve_plan", approve.approve_plan)
     assert not adzuna.LOCAL_DIR.exists()
     two_questions(monkeypatch)
     monkeypatch.setattr(nodes, "parse_request", lambda s: stubs.parse_request(s)
@@ -300,6 +309,7 @@ def test_fresh_clone_only_offers_what_works(monkeypatch):
     at.run(timeout=60)
     at.button(key="run").click()
     at.run(timeout=60)
+    click_approve(at)
     assert at.session_state.state["brief"]["run_notes"]["postings_fetched"] == 50
     assert not at.error and not at.exception
 
@@ -315,6 +325,7 @@ def test_fresh_clone_only_offers_what_works(monkeypatch):
         at.run(timeout=60)
     at.button(key="submit").click()
     at.run(timeout=60)
+    click_approve(at)
     assert at.session_state.state["brief"]["run_notes"]["postings_fetched"] == 50
     assert not at.error and not at.exception
 
@@ -450,3 +461,43 @@ def test_the_sidebar_credits_adzuna_before_any_run():
 def test_each_country_links_to_its_own_adzuna_site():
     assert report.attribution("gb") == "Jobs by [Adzuna](https://www.adzuna.co.uk)"
     assert report.DATA_SOURCE == "Data source: Adzuna (https://www.adzuna.com). Jobs by Adzuna."
+
+
+# ---------- the approval pause on the page ----------
+
+def real_approval(monkeypatch):
+    monkeypatch.setattr(graph, "approve_plan", approve.approve_plan)
+    monkeypatch.setattr(nodes, "plan_search", lambda s: {
+        "search_titles": ["Data Analyst", "BI Analyst"], "title_keywords": ["analyst"],
+        "target_count": 1})
+
+
+def test_saved_mode_shows_the_titles_without_an_edit_box(monkeypatch):
+    real_approval(monkeypatch)
+    at = submit(open_page(), "Data Analyst, Bangalore")
+    assert any("- Data Analyst\n- BI Analyst" == m.value for m in at.main.markdown)
+    assert not at.text_area and "brief" not in at.session_state.state
+    thread = at.session_state.thread_id
+
+    click_approve(at)
+    assert at.session_state.thread_id == thread and not at.exception
+    assert at.session_state.state["brief"]
+
+
+def test_live_mode_shows_an_edit_box_and_searches_the_edited_titles(monkeypatch, tmp_path):
+    real_approval(monkeypatch)
+    searched = []
+
+    def fake_search(what, where, country, page=1):
+        searched.append(what)
+        return {"body": {"results": []}, "source": "test", "headers": {}, "status": 200}
+
+    monkeypatch.setenv("ADZUNA_MODE", "live")
+    monkeypatch.setattr(adzuna, "COUNTER_FILE", tmp_path / "calls.json")
+    monkeypatch.setattr(adzuna, "search", fake_search)
+    at = submit(open_page(), "Data Analyst, Bangalore")
+    assert at.text_area[0].value == "Data Analyst\nBI Analyst" and searched == []
+
+    at.text_area[0].input("Reporting Analyst")
+    click_approve(at)
+    assert searched[:2] == ["Data Analyst", "Reporting Analyst"] and not at.exception

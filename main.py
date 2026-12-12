@@ -14,9 +14,15 @@ def main(query):
     config = {"configurable": {"thread_id": str(uuid.uuid4())}}
     state = graph.invoke({"user_query": query}, config)
     while "__interrupt__" in state:                      # the graph is paused
-        questions = state["__interrupt__"][0].value["questions"]
-        answers = {q: input(f"{q}\n> ") for q in questions}
-        state = graph.invoke(Command(resume=answers), config)   # same thread_id
+        pause = state["__interrupt__"][0].value
+        if pause["type"] == "approve_plan":
+            print(pause["message"], *pause["titles"], sep="\n  - ")
+            hint = ("Press Enter to approve, or type new titles separated by commas"
+                    if pause["allow_edit"] else "Press Enter to approve")
+            reply = input(f"{hint}\n> ")               # a string, never None
+        else:
+            reply = {q: input(f"{q}\n> ") for q in pause["questions"]}
+        state = graph.invoke(Command(resume=reply), config)     # same thread_id
 
     if state.get("stop_reason"):
         print("STOPPED:", state["stop_reason"])

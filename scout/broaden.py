@@ -1,5 +1,6 @@
 """broaden_search: the model proposes related titles, Python decides which to accept."""
 from scout import adzuna, plan_cache
+from scout.approve import EDITED_NOTE
 from scout.llm import get_structured_llm
 from scout.processing import clean_text
 from scout.schemas import RelatedTitles
@@ -46,7 +47,9 @@ def broaden_search(state):
                   f"other job titles for the same kind of work. Do not repeat: {titles}")
         try:
             proposed = get_structured_llm(RelatedTitles).invoke(prompt).titles
-            plan_cache.save(key, location, country, {"titles": proposed})
+            # suggestions asked for with edited titles are not saved for other runs
+            if not any(n.startswith(EDITED_NOTE) for n in state.get("run_notes", [])):
+                plan_cache.save(key, location, country, {"titles": proposed})
         except Exception as e:
             proposed = []
             errors.append(f"Model call failed in broaden_search: {type(e).__name__}")
@@ -54,10 +57,14 @@ def broaden_search(state):
     # never add more titles than the run can still afford to search
     new = accept_titles(role, proposed, titles)[:adzuna.calls_left_in_run()]
     rejected = [t for t in proposed if t not in new]
+    notes = [f"Retry {retry}: added {new or 'no titles'}; not used: {rejected or 'none'}."]
+    if new:
+        notes.append(f"Plan: titles added by retry {retry} ({', '.join(new)}) "
+                     "were not sent for approval.")
     return {
         "retry_count": retry,            # counts up even if nothing was accepted
         "search_titles": titles + new,
         "title_keywords": state.get("title_keywords", []) + new,
-        "run_notes": [f"Retry {retry}: added {new or 'no titles'}; not used: {rejected or 'none'}."],
+        "run_notes": notes,
         "errors": errors,
     }

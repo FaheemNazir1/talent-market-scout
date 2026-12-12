@@ -38,9 +38,15 @@ def run(folder, query, out_root):
     graph = build_graph()
     config = {"configurable": {"thread_id": folder}}
     state = graph.invoke({"user_query": query}, config)
-    asked = []
+    asked, approved = [], []
     while "__interrupt__" in state:
-        questions = state["__interrupt__"][0].value["questions"]
+        pause = state["__interrupt__"][0].value
+        if pause["type"] == "approve_plan":      # approved unchanged, and recorded in run.md
+            approved = pause["titles"]
+            print("approving:", approved)
+            state = graph.invoke(Command(resume="ok"), config)
+            continue
+        questions = pause["questions"]
         answers = {q: answer(q) for q in questions}
         print("asked and answering:", answers)
         if not pairs_make_sense(answers):
@@ -68,6 +74,10 @@ def run(folder, query, out_root):
              f"- Titles searched: {', '.join(state.get('tried_titles', []))}",
              f"- Live Adzuna calls used: {used}", "", "## Questions and answers"]
     lines += [f"- {q}\n  - {a}" for q, a in asked] or ["- No questions were asked."]
+    if approved:
+        lines += ["", "## Plan approval",
+                  f"- Paused to approve these search titles: {', '.join(approved)}",
+                  "- Reply: ok (approved unchanged, automatically by make_samples.py)"]
     (target / "run.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     quality = state.get("data_quality", {})

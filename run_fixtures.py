@@ -7,6 +7,8 @@ import os
 
 os.environ["ADZUNA_MODE"] = "replay"
 
+from langgraph.types import Command   # noqa: E402
+
 from scout.graph import build_graph   # noqa: E402
 
 SAMPLES = [
@@ -20,6 +22,8 @@ for role, location, country, currency, keywords in SAMPLES:
                                  "country": country, "currency": currency},
         plan_search=lambda s: {"search_titles": [role], "title_keywords": keywords,
                                "target_count": 30})
-    state = graph.invoke({"user_query": f"{role}, {location}"},
-                         {"configurable": {"thread_id": role}})
+    config = {"configurable": {"thread_id": role}}
+    state = graph.invoke({"user_query": f"{role}, {location}"}, config)
+    if "__interrupt__" in state:                       # approve_plan: approve automatically
+        state = graph.invoke(Command(resume="ok"), config)
     print(state.get("markdown") or state["stop_reason"])   # no saved data: say so

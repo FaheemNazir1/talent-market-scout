@@ -1,6 +1,8 @@
 """The retry loop, offline. adzuna.search is faked with obviously made-up test rows."""
 import pytest
 
+import stubs
+
 from scout import adzuna, analysis, broaden, fetch
 from scout.broaden import accept_titles
 from scout.graph import build_graph
@@ -50,6 +52,7 @@ def fakes(monkeypatch):
 
 def run(target):
     graph = build_graph(
+        approve_plan=stubs.no_approval,
         parse_request=lambda s: {"is_clear": True, "role": "Data Analyst",
                                  "location": "Pune", "country": "in"},
         plan_search=lambda s: {"search_titles": ["Data Analyst"], "target_count": target,
@@ -94,6 +97,7 @@ def test_cap_reached_ends_the_loop_with_a_note(monkeypatch):
     monkeypatch.setattr(analysis, "get_structured_llm", lambda schema: NoSkills())
     monkeypatch.setattr(adzuna, "_run_calls", adzuna.RUN_LIMIT)
     graph = build_graph(
+        approve_plan=stubs.no_approval,
         parse_request=lambda s: {"is_clear": True, "role": "Data Analyst",
                                  "location": "Bangalore", "country": "in"},
         plan_search=lambda s: {"search_titles": ["Data Analyst"], "target_count": 500,

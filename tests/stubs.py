@@ -11,7 +11,7 @@ def parse_request(state):
 
 
 def clarify(state):
-    answers = interrupt({"questions": state["questions"]})
+    answers = interrupt({"type": "clarify", "questions": state["questions"]})
     return {"answers": answers, "clarify_rounds": state.get("clarify_rounds", 0) + 1}
 
 
@@ -23,6 +23,11 @@ def merge_answers(state):
 def plan_search(state):
     return {"search_titles": [state["role"]], "target_count": 30,
             "title_keywords": ["data analyst"] if state["country"] == "in" else ["engineer"]}
+
+
+def no_approval(state):
+    """A do-nothing approve_plan, for tests that are not about approval."""
+    return {}
 
 
 class FakeToolModel:
