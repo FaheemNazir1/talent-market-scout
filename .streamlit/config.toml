@@ -1,0 +1,8 @@
+[server]
+address = "localhost"          # this computer only, not the whole network
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"         # hides the Deploy button and other developer options

@@ -1,0 +1,535 @@
+{
+  "data_source": "Data source: Adzuna (https://www.adzuna.com). Jobs by Adzuna.",
+  "brief": {
+    "summary": "There are 128 software engineer postings retrieved for Austin, with 83 posted in the last 30 days and 49 in the last 7 days. Adzuna reports 2,485 matching postings in total, while 64 employers posted these with the top 3 holding 27% of the postings.",
+    "insights": [
+      {
+        "statement": "Among the 128 postings retrieved, 83 were posted in the last 30 days and 49 in the last 7 days, with Adzuna reporting 2,485 matching postings in all.",
+        "confidence": "High",
+        "postings_behind": 128,
+        "reason": "128 postings, 100% of the sample"
+      },
+      {
+        "statement": "64 employers posted these, and the top 3 hold 27% of postings, led by Oracle Corporation with 12.",
+        "confidence": "High",
+        "postings_behind": 128,
+        "reason": "128 postings, 100% of the sample"
+      },
+      {
+        "statement": "The median disclosed salary is USD 163,886 a year, with the middle 50% ranging from 133,488 to 191,000, based on 12 of 128 postings.",
+        "confidence": "Medium",
+        "postings_behind": 12,
+        "reason": "12 postings behind it"
+      },
+      {
+        "statement": "Out of 128 postings, AI is named in 29, Java in 15, and .NET in 12.",
+        "confidence": "Medium",
+        "postings_behind": 51,
+        "reason": "read from descriptions cut at 500 characters"
+      }
+    ],
+    "recommendations": {
+      "job_title": "Software Engineer",
+      "salary_band": [
+        133487.5,
+        191000.0
+      ],
+      "currency": "USD",
+      "lead_skills": [
+        "AI",
+        "Java",
+        ".NET"
+      ],
+      "advice": "Lead with AI, Java, .NET, the skills named most often. Benchmark pay against USD 133,488 to 191,000. 83 of the 128 retrieved postings are from the last 30 days."
+    },
+    "outlook": "Competitive",
+    "outlook_reason": "Many employers are after the same profile: 2,485 matching postings, 65% of those retrieved are from the last 30 days, 64 employers, top 3 hold 27%.",
+    "run_notes": {
+      "questions_asked": [
+        "Could you please specify the type of engineering role you are looking for?",
+        "Do you have a specific city in Texas in mind, or are you open to any location within the state?"
+      ],
+      "answers_given": [
+        "Software Engineer",
+        "Austin"
+      ],
+      "postings_fetched": 150,
+      "postings_analysed": 128,
+      "retries_used": 0,
+      "assumptions": [
+        "Assumption: Adzuna gives no salary period, so salaries are treated as annual.",
+        "Heuristic: postings with the same company, title, location and description are counted once; two real openings could be merged."
+      ],
+      "warnings": [],
+      "data_retrieved_at": "2026-12-12T11:39:06+00:00",
+      "total_matches": 2485,
+      "sampling_note": "These postings are not necessarily the newest: they are the ones Adzuna returned first."
+    },
+    "sections_unavailable": []
+  },
+  "evidence": {
+    "demand": {
+      "status": "ok",
+      "error": null,
+      "postings": 128,
+      "total_matches": 2485,
+      "as_of": "2026-12-12T11:39:06+00:00",
+      "last_7_days": 49,
+      "last_30_days": 83,
+      "no_date": 0,
+      "employers": 64,
+      "top_employers": [
+        [
+          "Oracle Corporation",
+          12
+        ],
+        [
+          "Oracle",
+          12
+        ],
+        [
+          "Elastic",
+          11
+        ],
+        [
+          "Charles Schwab",
+          9
+        ],
+        [
+          "Judge Group, Inc.",
+          5
+        ],
+        [
+          "Deloitte",
+          5
+        ],
+        [
+          "IBM",
+          4
+        ],
+        [
+          "Levi, Ray & Shoup",
+          4
+        ],
+        [
+          "Procore",
+          3
+        ],
+        [
+          "Jobot",
+          2
+        ]
+      ],
+      "top_3_share": 0.27,
+      "job_ids": [
+        "5996272974",
+        "5996272946",
+        "5975947797",
+        "5994772344",
+        "5863093215",
+        "5996233668",
+        "5994422570",
+        "5996234281",
+        "5862367266",
+        "5994772126",
+        "5988225894",
+        "5863092561",
+        "5989975507",
+        "5993735106",
+        "5989978241",
+        "5989973342",
+        "5973283151",
+        "5993502432",
+        "5983861164",
+        "5983862005",
+        "5993502929",
+        "5983861431",
+        "5993502952",
+        "5993502930",
+        "5993502129",
+        "5993502878",
+        "5988076392",
+        "5998555187",
+        "5963697715",
+        "5993502239",
+        "6000390924",
+        "5991299887",
+        "5991300544",
+        "5898538589",
+        "5903044904",
+        "5890075272",
+        "5843081387",
+        "5951288642",
+        "5816120312",
+        "5929536486",
+        "5990067081",
+        "5993502454",
+        "5993502328",
+        "5993502250",
+        "5993502921",
+        "5993502915",
+        "5963355421",
+        "5989972318",
+        "5843072110",
+        "6000390895",
+        "6000755865",
+        "5998727977",
+        "5863092657",
+        "5953316541",
+        "5953316610",
+        "5970617214",
+        "5843090110",
+        "5925934284",
+        "5867410666",
+        "5843072055",
+        "5948638583",
+        "5978996928",
+        "5981041986",
+        "5834403602",
+        "5953168006",
+        "5974703648",
+        "5989598975",
+        "5908175315",
+        "5998729150",
+        "5996877486",
+        "5922337499",
+        "5932357867",
+        "5995890529",
+        "5997194182",
+        "6001012042",
+        "5796728189",
+        "5996261222",
+        "5999928568",
+        "5999928531",
+        "5999928581",
+        "5955892053",
+        "5999928559",
+        "5802015018",
+        "5997432173",
+        "5998116810",
+        "5999230667",
+        "5846903655",
+        "5977328600",
+        "5833421444",
+        "5962306054",
+        "5964887967",
+        "5867408223",
+        "5951503292",
+        "5946253037",
+        "5994257672",
+        "5989977512",
+        "5967588181",
+        "5963433444",
+        "5927666014",
+        "5998074784",
+        "5995393927",
+        "5974342091",
+        "5979976585",
+        "5939079224",
+        "5976633594",
+        "5997216529",
+        "5966999618",
+        "5996233791",
+        "5971850917",
+        "5877217071",
+        "5991794359",
+        "6000602897",
+        "5936239372",
+        "5731260602",
+        "5917315492",
+        "5930792716",
+        "5995394095",
+        "5984907466",
+        "5989718421",
+        "5988264055",
+        "5981925189",
+        "5947055048",
+        "5996234539",
+        "5330808978",
+        "5991300344",
+        "5933365246",
+        "5995395252",
+        "6000452337"
+      ]
+    },
+    "salary": {
+      "status": "ok",
+      "error": null,
+      "currency": "USD",
+      "usable": 12,
+      "predicted_excluded": 116,
+      "missing": 0,
+      "disclosure_rate": 0.09,
+      "few_salaries": false,
+      "job_ids": [
+        "5996272974",
+        "5996272946",
+        "5975947797",
+        "5994422570",
+        "5995890529",
+        "6001012042",
+        "5796728189",
+        "5997432173",
+        "5994257672",
+        "5995393927",
+        "5997216529",
+        "5991794359"
+      ],
+      "concentrated": false,
+      "warning": null,
+      "median": 163885.75,
+      "p25": 133487.5,
+      "p75": 191000.0,
+      "lowest": 115000.0,
+      "highest": 520000.0,
+      "largest_employer": "Oracle",
+      "largest_employer_share": 0.33,
+      "median_without_largest": 182950.0
+    },
+    "skills": {
+      "status": "ok",
+      "error": null,
+      "postings_with_text": 128,
+      "postings_read": 128,
+      "rejected_not_in_text": 1,
+      "failed_batches": [],
+      "max_confidence": "Medium",
+      "postings_naming_a_skill": 95,
+      "limited": false,
+      "warning": null,
+      "skills": [
+        {
+          "skill": "AI",
+          "postings": 29,
+          "share": 0.23,
+          "job_ids": [
+            "5833421444",
+            "5843072055",
+            "5843081387",
+            "5863092657",
+            "5877217071",
+            "5898538589",
+            "5947055048",
+            "5953168006",
+            "5955892053",
+            "5963355421",
+            "5967588181",
+            "5971850917",
+            "5983862005",
+            "5989972318",
+            "5993502129",
+            "5993502250",
+            "5993502328",
+            "5993502454",
+            "5993502878",
+            "5993502915",
+            "5993502921",
+            "5993502930",
+            "5993502952",
+            "5994257672",
+            "5995395252",
+            "5996272946",
+            "5996272974",
+            "5999230667",
+            "6000602897"
+          ]
+        },
+        {
+          "skill": "Java",
+          "postings": 15,
+          "share": 0.12,
+          "job_ids": [
+            "5731260602",
+            "5898538589",
+            "5927666014",
+            "5929536486",
+            "5930792716",
+            "5963433444",
+            "5974342091",
+            "5988264055",
+            "5989972318",
+            "5989977512",
+            "5991299887",
+            "5991300344",
+            "5991300544",
+            "5995395252",
+            "5996234281"
+          ]
+        },
+        {
+          "skill": ".NET",
+          "postings": 12,
+          "share": 0.09,
+          "job_ids": [
+            "5863092657",
+            "5925934284",
+            "5939079224",
+            "5946253037",
+            "5976633594",
+            "5981925189",
+            "5984907466",
+            "5988264055",
+            "5995394095",
+            "5996233791",
+            "5996234539",
+            "5998074784"
+          ]
+        },
+        {
+          "skill": "Search",
+          "postings": 11,
+          "share": 0.09,
+          "job_ids": [
+            "5993502129",
+            "5993502250",
+            "5993502328",
+            "5993502432",
+            "5993502454",
+            "5993502878",
+            "5993502915",
+            "5993502921",
+            "5993502929",
+            "5993502930",
+            "5993502952"
+          ]
+        },
+        {
+          "skill": "C++",
+          "postings": 7,
+          "share": 0.05,
+          "job_ids": [
+            "5963697715",
+            "5970617214",
+            "5988076392",
+            "5989975507",
+            "5989978241",
+            "5993735106",
+            "5994422570"
+          ]
+        },
+        {
+          "skill": "Python",
+          "postings": 7,
+          "share": 0.05,
+          "job_ids": [
+            "5963697715",
+            "5964887967",
+            "5970617214",
+            "5989975507",
+            "5989977512",
+            "5989978241",
+            "5993735106"
+          ]
+        },
+        {
+          "skill": "REST APIs",
+          "postings": 7,
+          "share": 0.05,
+          "job_ids": [
+            "5903044904",
+            "5922337499",
+            "5927666014",
+            "5930792716",
+            "5953316541",
+            "5963433444",
+            "5988264055"
+          ]
+        },
+        {
+          "skill": "Angular",
+          "postings": 6,
+          "share": 0.05,
+          "job_ids": [
+            "5927666014",
+            "5963433444",
+            "5974342091",
+            "5981925189",
+            "5991794359",
+            "5996233791"
+          ]
+        },
+        {
+          "skill": "React",
+          "postings": 6,
+          "share": 0.05,
+          "job_ids": [
+            "5330808978",
+            "5925934284",
+            "5933365246",
+            "5964887967",
+            "5989972318",
+            "5989977512"
+          ]
+        },
+        {
+          "skill": "C",
+          "postings": 5,
+          "share": 0.04,
+          "job_ids": [
+            "5963697715",
+            "5970617214",
+            "5989975507",
+            "5989978241",
+            "5993735106"
+          ]
+        },
+        {
+          "skill": "Linux",
+          "postings": 5,
+          "share": 0.04,
+          "job_ids": [
+            "5963697715",
+            "5970617214",
+            "5989978241",
+            "5993735106",
+            "5994422570"
+          ]
+        },
+        {
+          "skill": "ML",
+          "postings": 4,
+          "share": 0.03,
+          "job_ids": [
+            "5843072055",
+            "5843081387",
+            "5988076392",
+            "5989977512"
+          ]
+        },
+        {
+          "skill": "Security",
+          "postings": 4,
+          "share": 0.03,
+          "job_ids": [
+            "5963355421",
+            "5997432173",
+            "5998116810",
+            "5998727977"
+          ]
+        },
+        {
+          "skill": "TypeScript",
+          "postings": 4,
+          "share": 0.03,
+          "job_ids": [
+            "5933365246",
+            "5964887967",
+            "5974342091",
+            "5975947797"
+          ]
+        },
+        {
+          "skill": "Wireless communication systems",
+          "postings": 4,
+          "share": 0.03,
+          "job_ids": [
+            "5963697715",
+            "5989975507",
+            "5989978241",
+            "5993735106"
+          ]
+        }
+      ]
+    }
+  }
+}

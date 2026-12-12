@@ -1,0 +1,401 @@
+{
+  "data_source": "Data source: Adzuna (https://www.adzuna.com). Jobs by Adzuna.",
+  "brief": {
+    "summary": "There are 58 Data Analyst postings retrieved for Bangalore, with 11 posted in the last 30 days and 0 in the last 7 days. Adzuna reports 632 matching postings in total, while 53 employers posted these retrieved listings.",
+    "insights": [
+      {
+        "statement": "Among the 58 postings retrieved, 11 were posted in the last 30 days and 0 in the last 7 days, with Adzuna reporting 632 matching postings in all.",
+        "confidence": "High",
+        "postings_behind": 58,
+        "reason": "58 postings, 100% of the sample"
+      },
+      {
+        "statement": "53 employers posted these, and the top 3 hold 12% of postings, led by Multi Recruit with 3.",
+        "confidence": "High",
+        "postings_behind": 58,
+        "reason": "58 postings, 100% of the sample"
+      },
+      {
+        "statement": "The median disclosed salary is INR 900,000 a year, with the middle 50% ranging from 625,000 to 1,300,000, based on 23 of 58 postings.",
+        "confidence": "Medium",
+        "postings_behind": 23,
+        "reason": "23 postings behind it"
+      },
+      {
+        "statement": "Out of 58 postings, the most named skills are SQL in 15, Python in 9, and Excel in 6.",
+        "confidence": "Medium",
+        "postings_behind": 16,
+        "reason": "16 postings behind it"
+      }
+    ],
+    "recommendations": {
+      "job_title": "Data Analyst",
+      "salary_band": [
+        625000.0,
+        1300000.0
+      ],
+      "currency": "INR",
+      "lead_skills": [
+        "SQL",
+        "Python",
+        "Excel"
+      ],
+      "advice": "Lead with SQL, Python, Excel, the skills named most often. Benchmark pay against INR 625,000 to 1,300,000. 11 of the 58 retrieved postings are from the last 30 days."
+    },
+    "outlook": "Competitive",
+    "outlook_reason": "Many employers are after the same profile: 632 matching postings, 19% of those retrieved are from the last 30 days, 53 employers, top 3 hold 12%.",
+    "run_notes": {
+      "questions_asked": [],
+      "answers_given": [],
+      "postings_fetched": 112,
+      "postings_analysed": 58,
+      "retries_used": 0,
+      "assumptions": [
+        "Assumption: Adzuna gives no salary period, so salaries are treated as annual.",
+        "Heuristic: postings with the same company, title, location and description are counted once; two real openings could be merged."
+      ],
+      "warnings": [],
+      "data_retrieved_at": "2026-12-12T11:38:34+00:00",
+      "total_matches": 632,
+      "sampling_note": "These postings are not necessarily the newest: they are the ones Adzuna returned first."
+    },
+    "sections_unavailable": []
+  },
+  "evidence": {
+    "demand": {
+      "status": "ok",
+      "error": null,
+      "postings": 58,
+      "total_matches": 632,
+      "as_of": "2026-12-12T11:38:34+00:00",
+      "last_7_days": 0,
+      "last_30_days": 11,
+      "no_date": 0,
+      "employers": 53,
+      "top_employers": [
+        [
+          "Multi Recruit",
+          3
+        ],
+        [
+          "Wissen Technology",
+          2
+        ],
+        [
+          "GE Vernova",
+          2
+        ],
+        [
+          "Amagi Media Labs",
+          2
+        ],
+        [
+          "Rentomojo",
+          1
+        ],
+        [
+          "GreedyGame",
+          1
+        ],
+        [
+          "Smiths Detection",
+          1
+        ],
+        [
+          "Eurofins GSC IT DC",
+          1
+        ],
+        [
+          "Amicus Therapeutics",
+          1
+        ],
+        [
+          "Amicus India",
+          1
+        ]
+      ],
+      "top_3_share": 0.12,
+      "job_ids": [
+        "5955041425",
+        "5918133861",
+        "5983734064",
+        "5969568911",
+        "5146507084",
+        "5744868780",
+        "1712428599",
+        "5989783492",
+        "2853927974",
+        "5987239980",
+        "2403881225",
+        "4715697356",
+        "2539490267",
+        "5681009000",
+        "5706462425",
+        "4344578568",
+        "5972370915",
+        "5762286343",
+        "1762829126",
+        "5889572874",
+        "2572832371",
+        "2635526340",
+        "5879561813",
+        "5522126592",
+        "4801558701",
+        "5935580888",
+        "5891404249",
+        "5982300432",
+        "2830210357",
+        "5963066900",
+        "2830210287",
+        "5964774530",
+        "2177266370",
+        "4801598617",
+        "3679469504",
+        "1171507526",
+        "1186010488",
+        "2577819167",
+        "2653476396",
+        "3801594068",
+        "1171509599",
+        "5531896486",
+        "5314053973",
+        "5294954886",
+        "4282822424",
+        "5903797679",
+        "5925676275",
+        "5889532312",
+        "5972408749",
+        "5781970788",
+        "5967974292",
+        "5727280904",
+        "5989807319",
+        "5878692865",
+        "5953983084",
+        "5706440203",
+        "5808699335",
+        "5930114568"
+      ]
+    },
+    "salary": {
+      "status": "ok",
+      "error": null,
+      "currency": "INR",
+      "usable": 23,
+      "predicted_excluded": 0,
+      "missing": 35,
+      "disclosure_rate": 0.4,
+      "few_salaries": false,
+      "job_ids": [
+        "5955041425",
+        "5918133861",
+        "1712428599",
+        "2853927974",
+        "2403881225",
+        "4715697356",
+        "1762829126",
+        "5889572874",
+        "2830210357",
+        "2830210287",
+        "3679469504",
+        "1171507526",
+        "1186010488",
+        "2577819167",
+        "3801594068",
+        "1171509599",
+        "5531896486",
+        "5314053973",
+        "5294954886",
+        "5903797679",
+        "5925676275",
+        "5781970788",
+        "5967974292"
+      ],
+      "concentrated": false,
+      "warning": null,
+      "median": 900000.0,
+      "p25": 625000.0,
+      "p75": 1300000.0,
+      "lowest": 100000.0,
+      "highest": 2300000.0,
+      "largest_employer": "Multi Recruit",
+      "largest_employer_share": 0.13,
+      "median_without_largest": 850000.0
+    },
+    "skills": {
+      "status": "ok",
+      "error": null,
+      "postings_with_text": 58,
+      "postings_read": 58,
+      "rejected_not_in_text": 1,
+      "failed_batches": [],
+      "max_confidence": "Medium",
+      "postings_naming_a_skill": 38,
+      "limited": false,
+      "warning": null,
+      "skills": [
+        {
+          "skill": "SQL",
+          "postings": 15,
+          "share": 0.26,
+          "job_ids": [
+            "1171507526",
+            "1186010488",
+            "2577819167",
+            "2653476396",
+            "2830210287",
+            "3679469504",
+            "4282822424",
+            "4715697356",
+            "5294954886",
+            "5531896486",
+            "5681009000",
+            "5762286343",
+            "5925676275",
+            "5955041425",
+            "5983734064"
+          ]
+        },
+        {
+          "skill": "Python",
+          "postings": 9,
+          "share": 0.16,
+          "job_ids": [
+            "1171507526",
+            "1186010488",
+            "2830210287",
+            "3679469504",
+            "4282822424",
+            "4715697356",
+            "5681009000",
+            "5762286343",
+            "5925676275"
+          ]
+        },
+        {
+          "skill": "Excel",
+          "postings": 6,
+          "share": 0.1,
+          "job_ids": [
+            "1171507526",
+            "2177266370",
+            "4715697356",
+            "5294954886",
+            "5531896486",
+            "5762286343"
+          ]
+        },
+        {
+          "skill": "Data analysis",
+          "postings": 3,
+          "share": 0.05,
+          "job_ids": [
+            "4715697356",
+            "5762286343",
+            "5953983084"
+          ]
+        },
+        {
+          "skill": "Hive",
+          "postings": 3,
+          "share": 0.05,
+          "job_ids": [
+            "2577819167",
+            "5681009000",
+            "5925676275"
+          ]
+        },
+        {
+          "skill": "Power BI",
+          "postings": 3,
+          "share": 0.05,
+          "job_ids": [
+            "2177266370",
+            "5762286343",
+            "5983734064"
+          ]
+        },
+        {
+          "skill": "Alteryx",
+          "postings": 2,
+          "share": 0.03,
+          "job_ids": [
+            "2177266370",
+            "5522126592"
+          ]
+        },
+        {
+          "skill": "Analytics",
+          "postings": 2,
+          "share": 0.03,
+          "job_ids": [
+            "5930114568",
+            "5989807319"
+          ]
+        },
+        {
+          "skill": "BigQuery",
+          "postings": 2,
+          "share": 0.03,
+          "job_ids": [
+            "4715697356",
+            "5681009000"
+          ]
+        },
+        {
+          "skill": "Business Intelligence",
+          "postings": 2,
+          "share": 0.03,
+          "job_ids": [
+            "5953983084",
+            "5982300432"
+          ]
+        },
+        {
+          "skill": "Data Mining",
+          "postings": 2,
+          "share": 0.03,
+          "job_ids": [
+            "5762286343",
+            "5925676275"
+          ]
+        },
+        {
+          "skill": "Data Quality",
+          "postings": 2,
+          "share": 0.03,
+          "job_ids": [
+            "3801594068",
+            "5972408749"
+          ]
+        },
+        {
+          "skill": "Data science",
+          "postings": 2,
+          "share": 0.03,
+          "job_ids": [
+            "2403881225",
+            "4715697356"
+          ]
+        },
+        {
+          "skill": "Data validation",
+          "postings": 2,
+          "share": 0.03,
+          "job_ids": [
+            "4715697356",
+            "5762286343"
+          ]
+        },
+        {
+          "skill": "ETL",
+          "postings": 2,
+          "share": 0.03,
+          "job_ids": [
+            "5891404249",
+            "5935580888"
+          ]
+        }
+      ]
+    }
+  }
+}

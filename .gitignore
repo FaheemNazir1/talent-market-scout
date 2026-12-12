@@ -1,0 +1,35 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# private design notes and documents
+*.pdf
+DESIGN.md
+Talent Market Scout Agent*
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# local scratch
+raw_cache/
+*.log
+
+# adzuna dev budget counter
+.adzuna_calls.json
+
+# generated briefs
+output/
+
+# local copies of live responses, not for git
+local_fixtures/
+
+# raw Adzuna postings: not published
+tests/fixtures/*.json
+
+# Streamlit secrets (keys and the live access code)
+.streamlit/secrets.toml
